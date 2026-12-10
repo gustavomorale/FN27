@@ -10,10 +10,10 @@
   var UTM = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid"];
   function utms() { var o = {}; UTM.forEach(function (k) { if (qs.get(k)) o[k] = qs.get(k); }); return o; }
 
-  // Mesmos eventos para GTM (dataLayer) e Pixel, se o Pixel estiver na página
+  // Só dataLayer: o Meta Pixel (417270909515506) é carregado e disparado pelo GTM-KDHWD6H.
+  // Chamar fbq aqui também contaria o Lead duas vezes.
   function track(event, params) {
     try { (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: event }, params || {})); } catch (e) {}
-    try { if (window.fbq) window.fbq("track", event, params || {}); } catch (e) {}
   }
 
   // Formulário
