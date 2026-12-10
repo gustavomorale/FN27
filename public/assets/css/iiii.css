@@ -87,7 +87,7 @@ section{padding:64px 0}
 /* 6 depoimentos */
 .proof{background:#fff9f4;padding-top:16px}
 .proof h2{font-weight:700;margin-bottom:28px}
-.gallery{columns:3 260px;column-gap:8px;max-width:800px;margin:0 auto}
+.gallery{columns:3 260px;column-gap:10px;max-width:1060px;margin:0 auto}
 .gallery a{display:block;margin:0 0 8px;break-inside:avoid;border-radius:4px;overflow:hidden;cursor:zoom-in}
 .gallery img{width:100%}
 dialog#lightbox{border:0;padding:0;background:transparent;max-width:92vw;max-height:92vh}
@@ -131,12 +131,13 @@ details p{margin:0;padding:12px 16px 14px;font-size:15px}
   .trust ul{gap:10px 24px}
   .trust li{font-size:14px}
   .how-grid{grid-template-columns:1fr;gap:24px;margin-bottom:48px}
-  .how-grid img{justify-self:center;max-width:260px}
+  .how-grid img{justify-self:center;max-width:300px;order:1}
+  .how-grid h2,.how-grid > div > p{text-align:center}
   .how h2,.pitch h2{font-size:26px}
   .h2-sm,.who h2,.final h2{font-size:23px}
   .who-grid{grid-template-columns:1fr}
-  .who-photo{max-width:340px;margin:0 auto;order:-1}
-  .gallery{columns:2 150px}
+  .who-photo{max-width:340px;margin:0 auto;order:1}
+  .gallery{columns:1}
   .about-grid{grid-template-columns:1fr;justify-items:center}
   .about-grid img{max-width:240px}
   .btn{min-width:0;width:100%;max-width:420px}
