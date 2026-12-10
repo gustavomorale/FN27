@@ -78,3 +78,24 @@ Segredos locais vão em `.dev.vars` (já no `.gitignore`), uma linha por segredo
 - Imagens em `assets/img/iiii/`: `bash scripts/fetch-iiii-assets.sh` copia do WordPress.
 - Formulário → `/api/lead` com `form: "iiii"` (sem caixa de consentimento, igual ao WordPress), `source: fn-desafio-reset-iiii`.
 - GTM `GTM-KDHWD6H`, o mesmo do WordPress.
+
+## Leads: banco de dados próprio (D1) e painel privado
+
+Os cadastros ficam no **Cloudflare D1** (tabela `leads`, criada sozinha no primeiro cadastro), não mais no WordPress.
+O webhook `LEAD_WEBHOOK_URL` continua opcional, como cópia para ManyChat / Make / ferramenta de e-mail.
+
+**Painel:** `/admin/leads` · lista, filtros (e-mail, datas, origem, campanha), **Baixar CSV** e **Importar** o CSV antigo do Elementor.
+Protegido por Cloudflare Access (código por e-mail) e verificado de novo no Worker: sem login válido, 403.
+
+### Ligar (uma vez)
+
+1. **D1:** dashboard → Storage & databases → D1 → Create → `fn-leads`, jurisdição/local **EU**. Copiar o *Database ID* para o `wrangler.jsonc` (bloco comentado) e fazer push.
+2. **Access:** Zero Trust → Access → Applications → Add → *Self-hosted*.
+   - Domínio: o domínio do site com caminho `admin` **e** outra entrada com caminho `api/admin` (e o `*.workers.dev`, se usado).
+   - Policy *Allow* → *Emails*: gustavo@craftframe.agency, e-mail da Fernanda.
+   - Login: *One-time PIN*.
+   - Copiar o **Application Audience (AUD) tag**.
+3. **Variáveis do Worker** (Settings → Variables): `ACCESS_TEAM_DOMAIN` = `<time>.cloudflareaccess.com`, `ACCESS_AUD` = o AUD copiado.
+4. Abrir `/admin/leads`, importar o CSV do Elementor (WordPress → Elementor → Submissions → Export).
+
+Os dados guardados: e-mail, data, origem, página, país (do Cloudflare), UTMs e fbclid. Sem IP.
