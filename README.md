@@ -68,3 +68,13 @@ Segredos locais vão em `.dev.vars` (já no `.gitignore`), uma linha por segredo
 - Eventos já disparados: `Lead`, `JoinWhatsAppGroup`, `AddToCalendar`, `SurveyAnswered`, `VideoPlay`.
 - Fernanda aprova: FAQ com [Confirmar] e frases da nuvem de depoimentos (consentimento das participantes).
 - Trocar o link dos anúncios para o novo domínio.
+
+## Página iiii (cópia estática da landing do WordPress)
+
+`public/desafio-reset-metabolico-iiii/` reproduz 1:1 a página dos anúncios
+(https://desafiofernandanadaline.com/desafio-reset-metabolico-iiii/), no mesmo caminho, para a troca não mexer nos links dos anúncios.
+
+- CSS/JS próprios: `assets/css/iiii.css`, `assets/js/iiii.js` (destino pós-cadastro na constante `OBRIGADO`).
+- Imagens em `assets/img/iiii/`: `bash scripts/fetch-iiii-assets.sh` copia do WordPress.
+- Formulário → `/api/lead` com `form: "iiii"` (sem caixa de consentimento, igual ao WordPress), `source: fn-desafio-reset-iiii`.
+- GTM `GTM-KDHWD6H`, o mesmo do WordPress.

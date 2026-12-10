@@ -53,17 +53,19 @@ export default {
       try { data = await request.json(); } catch { return json({ ok: false, error: "invalid_json" }, 400); }
       if (!data || typeof data !== "object") return json({ ok: false, error: "invalid_json" }, 400);
 
+      // The iiii page is a 1:1 copy of the WordPress landing, whose form has no consent checkbox
+      const iiii = data.form === "iiii";
       const meta = {
         received_at: new Date().toISOString(),
         country: (request.cf && request.cf.country) || null, // "onde você mora" sem perguntar
-        source: "fn-desafio-reset-v3",
+        source: iiii ? "fn-desafio-reset-iiii" : "fn-desafio-reset-v3",
       };
 
       if (url.pathname === "/api/lead") {
         const email = String(data.email || "").trim().toLowerCase();
         if (!EMAIL.test(email) || email.length > 254) return json({ ok: false, error: "email" }, 400);
-        if (data.consent !== true) return json({ ok: false, error: "consent" }, 400);
-        const body = { email, consent: true, ...pick(data, ["angulo", "page", ...UTM]), ...meta };
+        if (!iiii && data.consent !== true) return json({ ok: false, error: "consent" }, 400);
+        const body = { email, consent: iiii ? null : true, ...pick(data, ["angulo", "page", ...UTM]), ...meta };
         return forward(env.LEAD_WEBHOOK_URL, body, env);
       }
 
